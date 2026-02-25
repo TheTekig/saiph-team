@@ -1,6 +1,5 @@
 "use client"
  
-import { useEffect } from "react"
 import { motion, useScroll, useTransform } from "framer-motion"
 
 function Parallax() {
@@ -25,7 +24,7 @@ function AnimatedText({text=""}){
         whileInView={{opacity:1, y:0}}
         transition={{delay: i * 0.1}}
         viewport={{once:false}}
-        className="mr-2">
+        className="mr-2 py-5">
           {word}
         </motion.span>
       ))}
@@ -49,8 +48,6 @@ export default function Home(){
           transition={{duration: 0.8}}
           className="max-w-3xl"
           >
-
-            
 
             <Parallax />
 
@@ -164,6 +161,74 @@ export default function Home(){
       </motion.div>
       </section>
 
+    {/*Quem somos*/}
+    <section className="min-h-screen flex flex-col items-center justify-center px-6 text-center relative z-10">
+      <motion.div
+      initial={{opacity:0, y:20}}
+      whileInView={{opacity:1, y:0}}
+      transition={{duration: 0.8}}
+      viewport={{once:false}}
+      className="text-4xl font-bold mb-12"
+      >
+       <AnimatedText text={"Por que escolher a Saiph Team?"}/>
+      </motion.div>
+
+      <div className="grid md:grid-cols-2 gap-8">
+        {/*Card 1*/}
+         <motion.div
+         initial={{opacity : 0, y: -4}}
+         whileInView={{opacity:1}}
+         transition={{duration: 1, type:"spring", stiffness: 300}}
+         viewport={{once:false}}
+         >
+          <AnimatedText text={"Quem Somos?"}/>
+          <motion.p 
+            initial={{opacity:0, y:20}}
+            whileInView={{opacity:1, y:0}}
+            transition={{duration: 0.8}}
+            viewport={{once:false}}
+            className="text-gray-400 mt-4">
+            
+           A Saiph Team nasceu da união entre tecnologia, estratégia e visão criativa.
+Somos uma equipe formada por estudantes de Sistemas de Informação e profissionais com base técnica sólida, movidos pela ideia de construir a base digital que toda empresa precisa para ser vista.
+
+Assim como a estrela Saiph sustenta a constelação de Órion, acreditamos que toda grande presença online começa por uma estrutura bem planejada. Não criamos apenas páginas — construímos experiências digitais estratégicas, modernas e orientadas a resultado.
+
+Nosso foco está em landing pages que combinam design interativo, performance e inteligência técnica, utilizando as melhores ferramentas do mercado e o apoio estratégico da IA.
+          </motion.p>
+         </motion.div>
+
+        {/*Card 2*/}
+        <motion.div
+         initial={{opacity : 0, y: -4}}
+         whileInView={{opacity:1}}
+         whileHover={{y:-10, rotateX: 3, rotateY:3}}
+         transition={{duration: 1, type:"spring", stiffness: 300}}
+         viewport={{once:false}}
+         className="bg-[#111827] p-8 rounded-2xl shadow-lg">
+          <AnimatedText text={"O que nos diferencia!"}/>
+          <label htmlFor=""></label>
+
+          <ul>
+
+            <li>🚀 Estrutura pensada para conversão<br /></li>
+
+            <li>🎨 Design moderno e interativo <br /></li>
+
+            <li>⚙️ Integrações e automações inteligentes <br /></li>
+
+            <li>📊 Foco em resultado, não apenas estética <br /></li>
+
+            <li>🧠 Tecnologia + estratégia de comunicação <br /></li>
+
+            <li>🌌 Identidade forte e visão de longo prazo</li>
+
+          </ul>
+
+         </motion.div>
+        
+      </div> 
+    </section>
     </main>
   )
 }
