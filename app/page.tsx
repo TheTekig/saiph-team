@@ -1,65 +1,169 @@
-import Image from "next/image";
+"use client"
+ 
+import { useEffect } from "react"
+import { motion, useScroll, useTransform } from "framer-motion"
 
-export default function Home() {
+function Parallax() {
+  const { scrollY } = useScroll()
+  const y = useTransform(scrollY, [0,500], [0,-100])
+
+  return(
+    <motion.div style={{ y }} className="text-6xl font-bold">
+      Saiph Team 
+    </motion.div>
+  )
+}
+
+function AnimatedText({text=""}){
+  const texto = text
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+    <h1 className="text-4xl font-bold flex flex-wrap justify-center">
+      {texto.split(" ").map((word, i) => (
+        <motion.span
+        key={i}
+        initial={{opacity:0, y:20}}
+        whileInView={{opacity:1, y:0}}
+        transition={{delay: i * 0.1}}
+        viewport={{once:false}}
+        className="mr-2">
+          {word}
+        </motion.span>
+      ))}
+    </h1>
+  )
+}
+
+export default function Home(){
+  return(
+    <main className="relative min-h-screen bg-[#0B0F1A] text-white overflow-hidden">
+      
+      {/*GLOW BACKGROUND*/}
+      <div className="absolute top-[-200px] left-1/2 -translate-x-1/2 w-[800px] h-[800px] bg-blue-600/30 rounded-fill blur-[150px]"></div>
+      <div className="absolute bottom-[-200px] right-[-200px] w-[600px] h-[600px] bg-purple-600/20 rounded-full blur-[120px]"></div>
+      
+      {/*Hero*/}
+      <section className="min-h-screen flex items-center justify-center px-6 text-center relative z-10">
+        <motion.div
+          initial={{opacity: 0 , y: 40}}
+          animate={{opacity: 1 , y: 0}}
+          transition={{duration: 0.8}}
+          className="max-w-3xl"
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+
+            
+
+            <Parallax />
+
+            <p className="text-lg text-gray-300 mb-8">
+              Toda grande presenca comeca pela base
+              Criamos landing pages modernas, estrategicas e feitas para destacar sua marca no digital
+            </p>
+        
+            <motion.button
+            whileHover={{scale: 1.05}}
+            whileTap={{scale:0.95}}
+            className="bg-blue-600 hover:bg-blue-700 transition px-6 py-3 rounded-lg font-medium"
+            >
+              Construir minha base
+            </motion.button>
+          </motion.div>
+        </section>
+
+    <motion.div
+    initial={{width: 0}}
+    whileInView={{width: "300px"}}
+    transition={{duration: 1.5}}
+    viewport={{once: false}}
+    className="h-1 bg-blue-500 mx-auto mb-8">
+
+    </motion.div>
+
+    {/*Servicos*/}
+    <section className="py-24 px-6 relative z-10">
+      <motion.div
+      initial={{opacity:0 , y:40}}
+      whileInView={{opacity:1, y:0}}
+      transition={{duration: 0.8}}
+      viewport={{once:false}}
+      className="max-w-6xl mx-auto text-center"
+      >
+        <AnimatedText text={"Nossos Servicos"}/>
+
+        <div className="grid md:grid-cols-3 gap-8">
+
+          {/*Card 1*/}
+          <motion.div
+          whileHover={{y:-10, rotateX: 5, rotateY:5}}
+          transition={{type:"spring", stiffness: 300}}
+          className="bg-[#111827] p-8 rounded-2xl shadow-lg"
           >
-            Documentation
-          </a>
+
+            <h3 className="text-xl font-semibold mb-4">
+              Landing Estrategica
+            </h3>
+
+            <p className="text-gray-4000">
+              Estrutura para conversao, com copy pensada e foco em resultado.
+            </p>
+          </motion.div>
+
+          {/*Card 2*/}
+          <motion.div
+          whileHover={{y:-10, rotateX: -5, rotateY:5}}
+          transition={{type:"spring", stiffness: 300}}
+          className="bg-[#111827] p-8 rounded-2xl shadow-lg"
+          >
+             <h3 className="text-xl font-semibold mb-4">
+              Design Interativo
+            </h3>
+
+            <p className="text-gray-4000">
+              Animacoes suaves e experiencia moderna que destacam sua marca
+            </p>
+          </motion.div>
+
+          {/*Card 3*/}
+          <motion.div
+          whileHover={{y:-10, rotateX: 5, rotateY:5}}
+          transition={{type:"spring", stiffness: 300}}
+          className="bg-[#111827] p-8 rounded-2xl shadow-lg"
+          >
+             <h3 className="text-xl font-semibold mb-4">
+              Integracoes Inteligentes
+            </h3>
+
+            <p className="text-gray-4000">
+              APIs, automacoes e estruturas tecnicas para crescimento digital
+            </p>
+          </motion.div>
+
         </div>
-      </main>
-    </div>
-  );
+      </motion.div>
+    </section>
+
+
+      {/*CTA FINAL*/}
+      <section className="py-24 px-6 text-center relative z-10">
+        <motion.div
+      initial={{opacity:0}}
+      whileInView={{opacity:1}}
+      transition={{duration: 1}}
+      viewport={{once:false}}
+      className="max-w-2xl mx-auto"
+      >
+        <h2 className="text-4xl font-bold mb-6">
+          Pronto para construir sua base digital?
+        </h2>
+
+        <motion.button
+        whileHover={{scale:1.05}}
+        whileTap={{scale:0.95}}
+        className="bg-blue-600 houver:bg-blue-700 transition px-8 py-4 rounded-lg font-medium">
+          Falar com a Saiph
+        </motion.button>
+      </motion.div>
+      </section>
+
+    </main>
+  )
 }
